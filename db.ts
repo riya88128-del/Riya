@@ -54,7 +54,7 @@ const seedData = (): DatabaseSchema => {
         id: 'event_1',
         title: 'AI Innovation Seminar 2025',
         description: 'Our flagship seminar explored the convergence of generative artificial intelligence, secure company systems, and business automation software for regional organizations.',
-        location: 'Sunderland Innovation Hall',
+        location: 'AI-Solutions Innovation Centre, Sunderland',
         image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=1000',
         date: '2025-05-15',
         overview: 'The AI Innovation Seminar 2025 brought together over 150 local and regional business leaders to explore real-world artificial intelligence applications. The event focused on practical demonstrations of how modern software can streamline corporate admin tasks and bolster client databases.',
@@ -72,7 +72,7 @@ const seedData = (): DatabaseSchema => {
         id: 'event_2',
         title: 'Business Automation Workshop',
         description: 'A practical workshop showing how simple automation scripts and client database structures improve workplace productivity and help offices operate at full efficiency.',
-        location: 'Tech Hub Seminar Room, Sunderland',
+        location: 'Sunderland Business Hub',
         image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=1000',
         date: '2025-09-22',
         overview: 'In this collaborative workshop, participants gained hands-on experience in automating repetitive core administration workflows. Our corporate consultants demonstrated how simple notification triggers can eliminate manual entry errors and save valuable employee hours.',
@@ -90,7 +90,7 @@ const seedData = (): DatabaseSchema => {
         id: 'event_3',
         title: 'Data Analytics Conference',
         description: 'Our dedicated annual analytics event demonstrating how companies can translate raw performance histories into clear, visual charts and straightforward reports.',
-        location: 'Vanguard Exhibition Centre, Sunderland',
+        location: 'Sunderland Digital Innovation Centre',
         image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000',
         date: '2025-11-12',
         overview: 'The Data Analytics Conference brought together leading analysts and company stakeholders to highlight how quantitative metrics can replace guesswork. Presenters shared clear frameworks for setting up unified central dashboards to guide day-to-day corporate decisions.',
@@ -108,7 +108,7 @@ const seedData = (): DatabaseSchema => {
         id: 'event_4',
         title: 'Smart Technology Expo',
         description: 'An immersive public exhibition showcasing corporate release versions, responsive client portals, secure login methods, and custom office templates for high efficiency.',
-        location: 'Grand Central Arena, Sunderland',
+        location: 'Sunderland Technology Park',
         image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&q=80&w=1000',
         date: '2026-02-18',
         overview: 'The Smart Technology Expo offered an incredible showcase of next-generation business interfaces. Attendees met with software consultants who demonstrated how customizable portal designs can fit unique workflows and reinforce client privacy.',
@@ -126,7 +126,7 @@ const seedData = (): DatabaseSchema => {
         id: 'event_5',
         title: 'AI in Education Summit',
         description: 'A high-impact summit focusing on how artificial intelligence tools can support digital learning portals, optimize schedule planners, and enhance classroom collaboration.',
-        location: 'University Auditorium, Sunderland',
+        location: 'AI-Solutions Innovation Centre, Sunderland',
         image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=1000',
         date: '2026-06-28',
         overview: 'The AI in Education Summit analyzed the growing role of customized cognitive tools in modern education. Faculty members and software developers discussed the proper design of simple student hubs that improve safety, access, and overall learning engagement.',
@@ -144,7 +144,7 @@ const seedData = (): DatabaseSchema => {
         id: 'event_6',
         title: 'Digital Transformation Forum',
         description: 'A milestone corporate forum sharing practical strategies to transition traditional brick-and-mortar company workflows into secure, high-competency online portals.',
-        location: 'Corporate Plaza, Sunderland',
+        location: 'Sunderland Business Hub',
         image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=1000',
         date: '2026-07-25',
         overview: 'The Digital Transformation Forum served as a comprehensive guide for companies looking to modernize their classic departments. Industry experts shared actionable blueprints on digital records management, secure logins, and customer database transition methodologies.',
@@ -408,50 +408,7 @@ const seedData = (): DatabaseSchema => {
         iconName: 'Layers'
       }
     ],
-    feedbacks: [
-      {
-        id: 'fb_1',
-        verificationCode: 'SEED_CODE_1',
-        customerId: 'inq_1',
-        fullName: 'Anish Adhikari',
-        email: 'anish@adhikaricorp.com.np',
-        company: 'Adhikari Corp',
-        service: 'Business Automation',
-        budget: 4500,
-        rating: 5,
-        comment: 'Sarah engineered our automated inventory list perfectly within a modest budget. She kept the lines of communication transparent and finished ahead of our deadline.',
-        status: 'Approved',
-        createdAt: '2026-05-10T14:30:00Z',
-        lastUpdated: '2026-05-10T14:30:00Z',
-        personName: 'Sarah Jenkins',
-        personRole: 'Lead Software Developer',
-        userName: 'Anish Adhikari',
-        userEmail: 'anish@adhikaricorp.com.np',
-        feedbackText: 'Sarah engineered our automated inventory list perfectly within a modest budget. She kept the lines of communication transparent and finished ahead of our deadline.',
-        projectScope: 'Small Team Automation Portal'
-      },
-      {
-        id: 'fb_2',
-        verificationCode: 'SEED_CODE_2',
-        customerId: 'inq_2',
-        fullName: 'Deepa Shrestha',
-        email: 'deepa@sunderlandtech.com',
-        company: 'Sunderland Tech',
-        service: 'Data Analytics',
-        budget: 18500,
-        rating: 5,
-        comment: 'Marcus developed an incredibly secure database platform for our office operations. The budget alignment was highly precise and the security audit gave our clients peace of mind.',
-        status: 'Approved',
-        createdAt: '2026-06-12T09:15:00Z',
-        lastUpdated: '2026-06-12T09:15:00Z',
-        personName: 'Marcus Vance',
-        personRole: 'Technical Director',
-        userName: 'Deepa Shrestha',
-        userEmail: 'deepa@sunderlandtech.com',
-        feedbackText: 'Marcus developed an incredibly secure database platform for our office operations. The budget alignment was highly precise and the security audit gave our clients peace of mind.',
-        projectScope: 'Enterprise Database Solution'
-      }
-    ],
+    feedbacks: [],
     auditLogs: [],
     serviceRegistrations: []
   };
@@ -855,6 +812,15 @@ export class DbStore {
     const idx = this.data.inquiries.findIndex(i => i.id === id);
     if (idx !== -1) {
       this.data.inquiries[idx].status = status;
+      if (['In Progress', 'Responded', 'Closed', 'Completed'].includes(status)) {
+        this.data.inquiries[idx].approvalStatus = 'Approved';
+        if (this.data.serviceRegistrations) {
+          const reg = this.data.serviceRegistrations.find(r => r.inquiryId === id);
+          if (reg) {
+            reg.approvalStatus = 'Approved';
+          }
+        }
+      }
       this.save();
       return this.data.inquiries[idx];
     }
@@ -869,6 +835,23 @@ export class DbStore {
         ...this.data.inquiries[idx],
         ...updatedFields
       };
+      if (updatedFields.approvalStatus) {
+        if (this.data.serviceRegistrations) {
+          const reg = this.data.serviceRegistrations.find(r => r.inquiryId === id);
+          if (reg) {
+            reg.approvalStatus = updatedFields.approvalStatus;
+          }
+        }
+      }
+      if (updatedFields.status && ['In Progress', 'Responded', 'Closed', 'Completed'].includes(updatedFields.status)) {
+        this.data.inquiries[idx].approvalStatus = 'Approved';
+        if (this.data.serviceRegistrations) {
+          const reg = this.data.serviceRegistrations.find(r => r.inquiryId === id);
+          if (reg) {
+            reg.approvalStatus = 'Approved';
+          }
+        }
+      }
       this.save();
       return this.data.inquiries[idx];
     }
@@ -1150,11 +1133,11 @@ export class DbStore {
         { id: '2', time: new Date(Date.now() - 86400000).toLocaleString(), ip: '192.168.1.12', device: 'Safari Browser', status: 'Success' }
       ],
       companyLogo: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=200',
-      supportEmail: 'support@ai-solutions.com',
-      telephone: '+44 191 555 0199',
-      address: 'Sunderland Tech Park, Sunderland, SR1 1TX, United Kingdom',
-      businessHours: 'Mon - Fri: 09:00 - 17:30',
-      websiteUrl: 'https://ai-solutions.com'
+      supportEmail: 'info@aisolutions.co.uk',
+      telephone: '+44 191 555 1234',
+      address: 'AI-Solutions, Innovation Centre, Sunderland, Tyne and Wear, SR1 3SD, United Kingdom',
+      businessHours: 'Mon - Fri: 9:00 AM - 6:00 PM, Sat: 10:00 AM - 2:00 PM, Sun: Closed',
+      websiteUrl: 'https://www.aisolutions.co.uk'
     };
   }
 

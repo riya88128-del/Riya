@@ -90,11 +90,11 @@ export default function AdminSettings({ username, adminToken, onLogout }: AdminS
   // 6. Company Information State
   const [companyName, setCompanyName] = useState('AI-Solutions');
   const [companyLogo, setCompanyLogo] = useState('');
-  const [supportEmail, setSupportEmail] = useState('support@ai-solutions.com');
-  const [telephone, setTelephone] = useState('+44 191 555 0199');
-  const [address, setAddress] = useState('Sunderland Tech Park, Sunderland, SR1 1TX, United Kingdom');
-  const [businessHours, setBusinessHours] = useState('Mon - Fri: 09:00 - 17:30');
-  const [websiteUrl, setWebsiteUrl] = useState('https://ai-solutions.com');
+  const [supportEmail, setSupportEmail] = useState('info@aisolutions.co.uk');
+  const [telephone, setTelephone] = useState('+44 191 555 1234');
+  const [address, setAddress] = useState('AI-Solutions, Innovation Centre, Sunderland, Tyne and Wear, SR1 3SD, United Kingdom');
+  const [businessHours, setBusinessHours] = useState('Mon - Fri: 9:00 AM - 6:00 PM, Sat: 10:00 AM - 2:00 PM, Sun: Closed');
+  const [websiteUrl, setWebsiteUrl] = useState('https://www.aisolutions.co.uk');
 
   // 7. Audit Logs State
   const [auditLogs, setAuditLogs] = useState<AuditLogItem[]>([]);
@@ -380,7 +380,7 @@ export default function AdminSettings({ username, adminToken, onLogout }: AdminS
         setSessionTimeout(defaultSettings.sessionTimeout);
         setAccountLockLimit(defaultSettings.accountLockLimit);
         setCompanyLogo(defaultSettings.companyLogo || '');
-        setSupportEmail(defaultSettings.supportEmail || 'support@ai-solutions.com');
+        setSupportEmail(defaultSettings.supportEmail || 'info@aisolutions.co.uk');
         setTelephone(defaultSettings.telephone || '');
         setAddress(defaultSettings.address || '');
         setBusinessHours(defaultSettings.businessHours || '');

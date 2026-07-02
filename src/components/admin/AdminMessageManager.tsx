@@ -311,6 +311,39 @@ export default function AdminMessageManager({ inquiries, adminToken, adminName =
     }
   };
 
+  const handleApprovalChange = async (inqID: string, nextApprovalStatus: string) => {
+    setUpdatingId(inqID);
+    try {
+      const response = await fetch(`/api/inquiries/${inqID}/approval`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${adminToken}`
+        },
+        body: JSON.stringify({ approvalStatus: nextApprovalStatus })
+      });
+      if (response.ok) {
+        const data = await response.json();
+        onRefresh();
+        if (activeInquiry && activeInquiry.id === inqID) {
+          setActiveInquiry({
+            ...activeInquiry,
+            approvalStatus: data.approvalStatus
+          });
+        }
+        setToast({
+          type: 'success',
+          message: `Service registration approval status modified to "${nextApprovalStatus}"`
+        });
+        setTimeout(() => setToast(null), 4000);
+      }
+    } catch (err) {
+      console.error('Error modifying approval status:', err);
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
   // Convert a standard inquiry into a formal quotation
   const handleGenerateQuotation = async (inq: Inquiry) => {
     setUpdatingId(inq.id);
@@ -849,6 +882,40 @@ export default function AdminMessageManager({ inquiries, adminToken, adminName =
                     className="px-2.5 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 rounded-lg text-[10px] font-mono font-bold transition border border-emerald-500/10 cursor-pointer"
                   >
                     Mark as Completed
+                  </button>
+                </div>
+              </div>
+
+              {/* Service Registration Approval Status Panel */}
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-950/40 p-4 border border-slate-850 rounded-2xl">
+                <div className="flex flex-col space-y-1">
+                  <span className="text-[10px] font-mono text-slate-500 uppercase">Service Registration Verification Code:</span>
+                  <div className="flex items-center space-x-2">
+                    <span className="font-mono text-[11px] font-bold text-sky-400 bg-sky-950/30 border border-sky-900/40 px-2 py-0.5 rounded tracking-wider select-all">
+                      {activeInquiry.verificationCode || 'N/A'}
+                    </span>
+                    <span className={`font-mono text-[9px] font-bold px-2 py-0.5 rounded border uppercase tracking-wider ${
+                      activeInquiry.approvalStatus === 'Approved' ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' :
+                      activeInquiry.approvalStatus === 'Rejected' ? 'bg-rose-500/15 text-rose-400 border-rose-500/30' :
+                      activeInquiry.approvalStatus === 'Revoked' ? 'bg-amber-500/15 text-amber-400 border-amber-500/30' :
+                      'bg-slate-500/15 text-slate-400 border-slate-500/30'
+                    }`}>
+                      {activeInquiry.approvalStatus || 'Pending'}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => handleApprovalChange(activeInquiry.id, 'Approved')}
+                    className="px-2.5 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 rounded-lg text-[10px] font-mono font-bold transition border border-emerald-500/10 cursor-pointer"
+                  >
+                    Approve Registration
+                  </button>
+                  <button
+                    onClick={() => handleApprovalChange(activeInquiry.id, 'Rejected')}
+                    className="px-2.5 py-1.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 rounded-lg text-[10px] font-mono font-bold transition border border-rose-500/10 cursor-pointer"
+                  >
+                    Reject/Revoke
                   </button>
                 </div>
               </div>

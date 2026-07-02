@@ -659,25 +659,25 @@ export default function EventsView({ adminToken, setTab }: EventsViewProps) {
           {[
             {
               title: "Sunderland Seminar Hall",
-              location: "Sunderland Tech Park",
+              location: "Sunderland Technology Park",
               img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800",
               desc: "Welcoming corporate delegates to our flagship automation presentation."
             },
             {
               title: "Technology Discussion Panel",
-              location: "Sunderland Corporate Hub",
+              location: "Sunderland Business Hub",
               img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800",
               desc: "Our leading panel discussing standards in corporate customer databases."
             },
             {
               title: "Interactive Client Workshop",
-              location: "Digital Innovation Space",
+              location: "Sunderland Digital Innovation Centre",
               img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800",
               desc: "Corporate leaders gaining direct experience in automated admin workflows."
             },
             {
               title: "Enterprise Systems Showcase",
-              location: "Sunderland Innovation Center",
+              location: "AI-Solutions Innovation Centre, Sunderland",
               img: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800",
               desc: "Presenting custom responsive layouts and secure team portals."
             }

@@ -4,7 +4,8 @@
       "id": "admin_1",
       "username": "admin",
       "passwordHash": "$2b$10$WAFUTY8dLoKUBxfhVqTHKOwfQXG61HyOo.R8sPxRnMDlzwTLUPenG",
-      "role": "admin"
+      "role": "admin",
+      "lastLogin": "7/2/2026, 9:07:32 AM"
     }
   ],
   "blogs": [
@@ -77,7 +78,7 @@
       "id": "event_1",
       "title": "AI Innovation Seminar 2025",
       "description": "Our flagship seminar explored the convergence of generative artificial intelligence, secure company systems, and business automation software for regional organizations.",
-      "location": "Sunderland Innovation Hall",
+      "location": "AI-Solutions Innovation Centre, Sunderland",
       "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=1000",
       "date": "2025-05-15",
       "overview": "The AI Innovation Seminar 2025 brought together over 150 local and regional business leaders to explore real-world artificial intelligence applications. The event focused on practical demonstrations of how modern software can streamline corporate admin tasks and bolster client databases.",
@@ -95,7 +96,7 @@
       "id": "event_2",
       "title": "Business Automation Workshop",
       "description": "A practical workshop showing how simple automation scripts and client database structures improve workplace productivity and help offices operate at full efficiency.",
-      "location": "Tech Hub Seminar Room, Sunderland",
+      "location": "Sunderland Business Hub",
       "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=1000",
       "date": "2025-09-22",
       "overview": "In this collaborative workshop, participants gained hands-on experience in automating repetitive core administration workflows. Our corporate consultants demonstrated how simple notification triggers can eliminate manual entry errors and save valuable employee hours.",
@@ -113,7 +114,7 @@
       "id": "event_3",
       "title": "Data Analytics Conference",
       "description": "Our dedicated annual analytics event demonstrating how companies can translate raw performance histories into clear, visual charts and straightforward reports.",
-      "location": "Vanguard Exhibition Centre, Sunderland",
+      "location": "Sunderland Digital Innovation Centre",
       "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000",
       "date": "2025-11-12",
       "overview": "The Data Analytics Conference brought together leading analysts and company stakeholders to highlight how quantitative metrics can replace guesswork. Presenters shared clear frameworks for setting up unified central dashboards to guide day-to-day corporate decisions.",
@@ -131,7 +132,7 @@
       "id": "event_4",
       "title": "Smart Technology Expo",
       "description": "An immersive public exhibition showcasing corporate release versions, responsive client portals, secure login methods, and custom office templates for high efficiency.",
-      "location": "Grand Central Arena, Sunderland",
+      "location": "Sunderland Technology Park",
       "image": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&q=80&w=1000",
       "date": "2026-02-18",
       "overview": "The Smart Technology Expo offered an incredible showcase of next-generation business interfaces. Attendees met with software consultants who demonstrated how customizable portal designs can fit unique workflows and reinforce client privacy.",
@@ -149,7 +150,7 @@
       "id": "event_5",
       "title": "AI in Education Summit",
       "description": "A high-impact summit focusing on how artificial intelligence tools can support digital learning portals, optimize schedule planners, and enhance classroom collaboration.",
-      "location": "University Auditorium, Sunderland",
+      "location": "AI-Solutions Innovation Centre, Sunderland",
       "image": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=1000",
       "date": "2026-06-28",
       "overview": "The AI in Education Summit analyzed the growing role of customized cognitive tools in modern education. Faculty members and software developers discussed the proper design of simple student hubs that improve safety, access, and overall learning engagement.",
@@ -167,7 +168,7 @@
       "id": "event_6",
       "title": "Digital Transformation Forum",
       "description": "A milestone corporate forum sharing practical strategies to transition traditional brick-and-mortar company workflows into secure, high-competency online portals.",
-      "location": "Corporate Plaza, Sunderland",
+      "location": "Sunderland Business Hub",
       "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=1000",
       "date": "2026-07-25",
       "overview": "The Digital Transformation Forum served as a comprehensive guide for companies looking to modernize their classic departments. Industry experts shared actionable blueprints on digital records management, secure logins, and customer database transition methodologies.",
@@ -655,66 +656,111 @@
       "iconName": "Layers"
     }
   ],
-  "feedbacks": [
+  "feedbacks": [],
+  "auditLogs": [
     {
-      "personName": "Sarah Jenkins",
-      "personRole": "Lead Software Developer",
-      "budget": 12000,
-      "userName": "Liya",
-      "userEmail": "ai@company.com",
-      "rating": 3,
-      "feedbackText": "gftr64tetgfgjwertyuicvbnm         n",
-      "projectScope": "Custom Business Dashboard",
-      "id": "fb_fzg5cqvlg",
-      "createdAt": "2026-06-28T09:37:38.846Z"
+      "id": "log_1782983252642_695",
+      "time": "2026-07-02T09:07:32.642Z",
+      "action": "Login",
+      "username": "admin",
+      "ip": "2400:1a00:1b63:7d68:88e5:b79:e872:5b53, 169.254.169.126",
+      "details": "Administrator successfully logged in"
     },
     {
-      "personName": "Marcus Vance",
-      "personRole": "Technical Director",
-      "budget": 12000,
-      "userName": "Liya",
-      "userEmail": "ai@solution.com",
-      "rating": 3,
-      "feedbackText": "uhyejqwgfhegfuytefr2eyft",
-      "projectScope": "Custom Corporate Admin Portal",
-      "id": "fb_ytizs24so",
-      "createdAt": "2026-06-28T09:29:35.574Z"
+      "id": "log_1782982549626_896",
+      "time": "2026-07-02T08:55:49.626Z",
+      "action": "Login",
+      "username": "admin",
+      "ip": "2400:1a00:1b63:7d68:88e5:b79:e872:5b53, 169.254.169.126",
+      "details": "Administrator successfully logged in"
     },
     {
-      "personName": "Marcus Vance",
-      "personRole": "Technical Director",
-      "budget": 16500,
-      "userName": "Liya",
-      "userEmail": "riya88128@gmail.com",
-      "rating": 3,
-      "feedbackText": "It was good",
-      "projectScope": "Custom Corporate Admin Portal",
-      "id": "fb_hy0qaexwy",
-      "createdAt": "2026-06-28T09:28:54.792Z"
+      "id": "log_1782981925521_456",
+      "time": "2026-07-02T08:45:25.521Z",
+      "action": "Login",
+      "username": "admin",
+      "ip": "2400:1a00:1b63:7d68:88e5:b79:e872:5b53, 169.254.169.126",
+      "details": "Administrator successfully logged in"
     },
     {
-      "id": "fb_1",
-      "personName": "Sarah Jenkins",
-      "personRole": "Lead Software Developer",
-      "budget": 4500,
-      "userName": "Anish Adhikari",
-      "userEmail": "anish@adhikaricorp.com.np",
-      "rating": 5,
-      "feedbackText": "Sarah engineered our automated inventory list perfectly within a modest budget. She kept the lines of communication transparent and finished ahead of our deadline.",
-      "projectScope": "Small Team Automation Portal",
-      "createdAt": "2026-05-10T14:30:00Z"
-    },
-    {
-      "id": "fb_2",
-      "personName": "Marcus Vance",
-      "personRole": "Technical Director",
-      "budget": 18500,
-      "userName": "Deepa Shrestha",
-      "userEmail": "deepa@sunderlandtech.com",
-      "rating": 5,
-      "feedbackText": "Marcus developed an incredibly secure database platform for our office operations. The budget alignment was highly precise and the security audit gave our clients peace of mind.",
-      "projectScope": "Enterprise Database Solution",
-      "createdAt": "2026-06-12T09:15:00Z"
+      "id": "log_1782977626462_712",
+      "time": "2026-07-02T07:33:46.462Z",
+      "action": "Login",
+      "username": "admin",
+      "ip": "2400:1a00:1b63:7d68:5819:f5ab:b72a:1b5, 169.254.169.126",
+      "details": "Administrator successfully logged in"
     }
-  ]
+  ],
+  "eventRegistrations": [],
+  "serviceRegistrations": [],
+  "systemSettings": {
+    "theme": "dark",
+    "accentColor": "blue",
+    "layout": "default",
+    "sidebar": "expanded",
+    "fontSize": "medium",
+    "borderRadius": "standard",
+    "animationsEnabled": true,
+    "notifyEnquiries": true,
+    "notifyFeedback": true,
+    "notifyBlogs": false,
+    "notifyEvents": true,
+    "notifyChatbot": true,
+    "notifySystemAlerts": true,
+    "notifyEmail": true,
+    "twoFactorEnabled": false,
+    "loginAttemptProtection": true,
+    "sessionTimeout": 30,
+    "accountLockLimit": 5,
+    "recentLogins": [
+      {
+        "id": "log_1782983252644_219",
+        "time": "7/2/2026, 9:07:32 AM",
+        "ip": "2400:1a00:1b63:7d68:88e5:b79:e872:5b53, 169.254.169.126",
+        "device": "Chrome Browser",
+        "status": "Success"
+      },
+      {
+        "id": "log_1782982549627_320",
+        "time": "7/2/2026, 8:55:49 AM",
+        "ip": "2400:1a00:1b63:7d68:88e5:b79:e872:5b53, 169.254.169.126",
+        "device": "Chrome Browser",
+        "status": "Success"
+      },
+      {
+        "id": "log_1782981925522_488",
+        "time": "7/2/2026, 8:45:25 AM",
+        "ip": "2400:1a00:1b63:7d68:88e5:b79:e872:5b53, 169.254.169.126",
+        "device": "Chrome Browser",
+        "status": "Success"
+      },
+      {
+        "id": "log_1782977626484_557",
+        "time": "7/2/2026, 7:33:46 AM",
+        "ip": "2400:1a00:1b63:7d68:5819:f5ab:b72a:1b5, 169.254.169.126",
+        "device": "Chrome Browser",
+        "status": "Success"
+      },
+      {
+        "id": "1",
+        "time": "7/2/2026, 6:33:46 AM",
+        "ip": "192.168.1.45",
+        "device": "Chrome Browser",
+        "status": "Success"
+      },
+      {
+        "id": "2",
+        "time": "7/1/2026, 7:33:46 AM",
+        "ip": "192.168.1.12",
+        "device": "Safari Browser",
+        "status": "Success"
+      }
+    ],
+    "companyLogo": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=200",
+    "supportEmail": "info@aisolutions.co.uk",
+    "telephone": "+44 191 555 1234",
+    "address": "AI-Solutions, Innovation Centre, Sunderland, Tyne and Wear, SR1 3SD, United Kingdom",
+    "businessHours": "Monday – Friday: 9:00 AM – 6:00 PM | Saturday: 10:00 AM – 2:00 PM | Sunday: Closed",
+    "websiteUrl": "www.aisolutions.co.uk"
+  }
 }

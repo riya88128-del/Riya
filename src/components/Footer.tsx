@@ -65,17 +65,21 @@ export default function Footer({ setTab }: FooterProps) {
               <MapPin className="w-4 h-4 text-sky-500 shrink-0 mt-0.5" />
               <span className="text-slate-400">
                 AI-Solutions<br />
-                Sunderland Tech Park, UK
+                Innovation Centre<br />
+                Sunderland<br />
+                Tyne and Wear<br />
+                SR1 3SD<br />
+                United Kingdom
               </span>
             </div>
             <div className="flex items-center space-x-2.5">
               <Phone className="w-4 h-4 text-sky-500 shrink-0" />
-              <span>0191 456 7890</span>
+              <span>+44 191 555 1234</span>
             </div>
             <div className="flex items-center space-x-2.5">
               <Mail className="w-4 h-4 text-sky-500 shrink-0" />
-              <a href="mailto:support@ai-solutions.com" className="hover:text-sky-400 transition-colors">
-                support@ai-solutions.com
+              <a href="mailto:info@aisolutions.co.uk" className="hover:text-sky-400 transition-colors">
+                info@aisolutions.co.uk
               </a>
             </div>
           </div>
@@ -102,7 +106,7 @@ export default function Footer({ setTab }: FooterProps) {
 
         <div className="border-t border-slate-800 mt-10 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500">
           <div>
-            &copy; {currentYear} AI-Solutions Ltd. All rights reserved.
+            Copyright &copy; 2026 AI-Solutions. All Rights Reserved.
           </div>
           <div className="mt-2 md:mt-0 flex flex-wrap items-center gap-3 md:gap-4">
             <a 

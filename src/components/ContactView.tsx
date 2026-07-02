@@ -123,7 +123,7 @@ export default function ContactView({ prefilledSubject = '', prefilledMessage = 
     },
     {
       q: 'Where is your office located?',
-      a: 'Our corporate headquarters are located at Sunderland Tech Park, UK. Client visits are by prior appointment only.'
+      a: 'Our corporate headquarters are located at the Innovation Centre, Sunderland, Tyne and Wear, SR1 3SD, United Kingdom. Client visits are by prior appointment only.'
     },
     {
       q: 'Is there urgent support available on weekends?',
@@ -177,7 +177,7 @@ export default function ContactView({ prefilledSubject = '', prefilledMessage = 
                 Thank you for your message. Your enquiry has been registered under reference <span className="font-mono bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">{createdRefNo ? `#${createdRefNo}` : 'Pending'}</span>.
               </p>
               <p className="text-xs text-slate-500 leading-relaxed max-w-md mx-auto">
-                A professional acknowledgement email has been sent to your provided address. Our technology consulting experts will review your project requirements and follow up within business hours (9:00 AM - 5:30 PM, Monday to Friday).
+                A professional acknowledgement email has been sent to your provided address. Our technology consulting experts will review your project requirements and follow up within business hours (9:00 AM - 6:00 PM, Monday to Friday).
               </p>
               <button
                 type="button"
@@ -260,7 +260,7 @@ export default function ContactView({ prefilledSubject = '', prefilledMessage = 
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    placeholder="e.g. 0191 555 0191"
+                    placeholder="e.g. +44 191 555 1234"
                     className="w-full bg-slate-50 border border-slate-250 focus:border-sky-500 rounded-xl px-4 py-2.5 text-xs text-slate-850 focus:outline-none focus:bg-white focus:ring-2 focus:ring-sky-100 transition"
                   />
                 </div>
@@ -275,7 +275,7 @@ export default function ContactView({ prefilledSubject = '', prefilledMessage = 
                     name="company"
                     value={formData.company}
                     onChange={handleInputChange}
-                    placeholder="e.g. AI-Solutions Company"
+                    placeholder="e.g. My Company"
                     className="w-full bg-slate-50 border border-slate-250 focus:border-sky-500 rounded-xl px-4 py-2.5 text-xs text-slate-850 focus:outline-none focus:bg-white focus:ring-2 focus:ring-sky-100 transition"
                   />
                 </div>
@@ -355,7 +355,11 @@ export default function ContactView({ prefilledSubject = '', prefilledMessage = 
                 <span className="text-[10px] font-mono tracking-wider uppercase font-bold text-slate-400 block mb-1">Address</span>
                 <div className="text-sm text-slate-800 font-sans leading-relaxed">
                   <p className="font-extrabold text-slate-900 text-base">AI-Solutions</p>
-                  <p>Sunderland Tech Park, UK</p>
+                  <p>Innovation Centre</p>
+                  <p>Sunderland</p>
+                  <p>Tyne and Wear</p>
+                  <p>SR1 3SD</p>
+                  <p>United Kingdom</p>
                 </div>
               </div>
             </div>
@@ -370,33 +374,19 @@ export default function ContactView({ prefilledSubject = '', prefilledMessage = 
               <div className="flex-1 space-y-4">
                 <div>
                   <span className="text-[10px] font-mono tracking-wider uppercase font-bold text-slate-400 block mb-0.5">Phone</span>
-                  <a href="tel:01914567890" className="text-sm font-semibold text-slate-800 hover:text-sky-600 font-mono block">
-                    0191 456 7890
-                  </a>
-                </div>
-                <div>
-                  <span className="text-[10px] font-mono tracking-wider uppercase font-bold text-slate-400 block mb-0.5">Mobile</span>
-                  <a href="tel:01914567890" className="text-sm font-semibold text-slate-800 hover:text-sky-600 font-mono block">
-                    0191 456 7890
+                  <a href="tel:+441915551234" className="text-sm font-semibold text-slate-800 hover:text-sky-600 font-mono block">
+                    +44 191 555 1234
                   </a>
                 </div>
               </div>
               <div className="flex flex-col space-y-2 shrink-0">
                 <button
                   type="button"
-                  onClick={() => triggerCopy('0191 456 7890', 'phone')}
+                  onClick={() => triggerCopy('+44 191 555 1234', 'phone')}
                   className="p-1.5 hover:bg-slate-100 text-slate-400 rounded-lg cursor-pointer"
                   title="Copy Phone"
                 >
                   {copiedType === 'phone' ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => triggerCopy('0191 456 7890', 'mobile')}
-                  className="p-1.5 hover:bg-slate-100 text-slate-400 rounded-lg cursor-pointer"
-                  title="Copy Mobile"
-                >
-                  {copiedType === 'mobile' ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
               </div>
             </div>
@@ -410,13 +400,13 @@ export default function ContactView({ prefilledSubject = '', prefilledMessage = 
               </div>
               <div className="flex-1 overflow-hidden">
                 <span className="text-[10px] font-mono tracking-wider uppercase font-bold text-slate-400 block mb-0.5">Email</span>
-                <a href="mailto:support@ai-solutions.com" className="text-sm font-semibold text-slate-800 hover:text-indigo-600 font-mono break-all block">
-                  support@ai-solutions.com
+                <a href="mailto:info@aisolutions.co.uk" className="text-sm font-semibold text-slate-800 hover:text-indigo-600 font-mono break-all block">
+                  info@aisolutions.co.uk
                 </a>
               </div>
               <button
                 type="button"
-                onClick={() => triggerCopy('support@ai-solutions.com', 'email')}
+                onClick={() => triggerCopy('info@aisolutions.co.uk', 'email')}
                 className="p-1.5 hover:bg-slate-100 text-slate-400 rounded-lg shrink-0 cursor-pointer"
                 title="Copy Email"
               >
@@ -436,7 +426,7 @@ export default function ContactView({ prefilledSubject = '', prefilledMessage = 
                 <div className="space-y-2 text-xs text-slate-650 font-mono font-medium">
                   <div className="flex justify-between border-b border-dashed border-slate-100 pb-1.5">
                     <span>Monday – Friday:</span>
-                    <span className="text-slate-900 font-sans">9:00 AM – 5:00 PM</span>
+                    <span className="text-slate-900 font-sans">9:00 AM – 6:00 PM</span>
                   </div>
                   <div className="flex justify-between border-b border-dashed border-slate-100 pb-1.5">
                     <span>Saturday:</span>
@@ -485,6 +475,35 @@ export default function ContactView({ prefilledSubject = '', prefilledMessage = 
         </div>
 
       </div>
+
+      {/* Interactive Google Map Section */}
+      <section className="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-xs space-y-4">
+        <div className="flex items-center space-x-3 pb-2 border-b border-slate-150">
+          <div className="p-2.5 bg-sky-50 text-sky-600 rounded-xl">
+            <MapPin className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="font-display font-bold text-lg text-slate-900">AI-Solutions Headquarters Map</h3>
+            <p className="text-xs text-slate-500">Innovation Centre, Sunderland, Tyne and Wear, SR1 3SD, United Kingdom</p>
+          </div>
+        </div>
+        <div className="relative rounded-2xl overflow-hidden border border-slate-150 h-[380px] bg-slate-50 shadow-inner">
+          <iframe
+            src="https://maps.google.com/maps?q=AI-Solutions%20Innovation%20Centre,%20Sunderland,%20Tyne%20and%20Wear,%20SR1%203SD,%20UK&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen={true}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="AI-Solutions Headquarters Map"
+          ></iframe>
+          <div className="absolute top-3 left-3 bg-slate-900/90 text-white text-[10px] font-mono font-bold px-3 py-1.5 rounded-lg shadow-md flex items-center space-x-1.5 backdrop-blur-xs">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>AI-Solutions Headquarters</span>
+          </div>
+        </div>
+      </section>
 
       {/* 3. Small FAQ Section with 3-4 Common Questions */}
       <section className="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 sm:p-12 space-y-8">

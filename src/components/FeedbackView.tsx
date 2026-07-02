@@ -6,39 +6,6 @@ import {
 import { motion } from 'motion/react';
 import { ProjectFeedback } from '../types';
 
-const FEATURED_TESTIMONIALS = [
-  {
-    id: 'feat_1',
-    fullName: 'Anish Adhikari',
-    company: 'Adhikari Corp',
-    service: 'Business Automation Solutions',
-    budget: 4500,
-    rating: 5,
-    comment: 'Sarah engineered our automated inventory list perfectly within a modest budget. She kept the lines of communication transparent and finished ahead of our deadline.',
-    createdAt: '2026-05-10T14:30:00Z'
-  },
-  {
-    id: 'feat_2',
-    fullName: 'Deepa Shrestha',
-    company: 'Sunderland Tech Labs',
-    service: 'Data Analytics & Computing Pipelines',
-    budget: 18500,
-    rating: 5,
-    comment: 'Marcus developed an incredibly secure database platform for our office operations. The budget alignment was highly precise and the security audit gave our clients peace of mind.',
-    createdAt: '2026-06-12T09:15:00Z'
-  },
-  {
-    id: 'feat_3',
-    fullName: 'Alexander Frost',
-    company: 'Cyberdyne Systems',
-    service: 'Enterprise Smart Infrastructure',
-    budget: 45000,
-    rating: 5,
-    comment: 'The custom automation pipelines integrated by Evelyn Carter exceeded all performance metrics. A flawless transition with stellar security controls.',
-    createdAt: '2026-06-25T11:20:00Z'
-  }
-];
-
 export default function FeedbackView() {
   const [feedbacks, setFeedbacks] = useState<ProjectFeedback[]>([]);
   const [loadingFeedbacks, setLoadingFeedbacks] = useState<boolean>(true);
@@ -80,8 +47,15 @@ export default function FeedbackView() {
       })
       .then((data) => {
         if (Array.isArray(data)) {
-          // Double safeguard that we display only Approved or Reviewed feedbacks publicly
-          const approved = data.filter((f: any) => f.status === 'Approved' || f.status === 'Reviewed');
+          // Display only reviews that have: Valid Verification Code, Admin Approved status, Rating, and Comment
+          const approved = data.filter((f: any) => {
+            const hasValidCode = f.verificationCode && f.verificationCode.trim() !== '';
+            const isApproved = f.status === 'Approved' || f.status === 'Reviewed';
+            const hasRating = f.rating !== undefined && f.rating !== null;
+            const commentText = (f.comment || f.feedbackText || '').trim();
+            const hasComment = commentText !== '';
+            return hasValidCode && isApproved && hasRating && hasComment;
+          });
           setFeedbacks(approved);
         }
       })
@@ -106,7 +80,8 @@ export default function FeedbackView() {
     fetch(`/api/feedbacks/verify?code=${encodeURIComponent(verificationCodeInput.trim())}`)
       .then(async (res) => {
         if (!res.ok) {
-          throw new Error('Invalid verification code. Please enter a valid code or contact AI-Solutions Support.');
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || 'Invalid verification code. Please enter a valid code or contact AI-Solutions Support.');
         }
         return res.json();
       })
@@ -447,61 +422,6 @@ export default function FeedbackView() {
 
       </section>
 
-      {/* SECTION 3: FEATURED CLIENT TESTIMONIALS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 pt-16">
-        <div className="text-center space-y-2 mb-10">
-          <h2 className="text-slate-900 font-display font-black text-2xl sm:text-3xl tracking-tight">
-            Featured Client Testimonials
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto font-medium">
-            Explore verified success stories from our enterprise collaboration partners in the tech sector.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {FEATURED_TESTIMONIALS.map((test) => (
-            <div 
-              key={test.id}
-              className="bg-white border border-slate-200/80 hover:border-indigo-200/80 hover:shadow-lg rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-5 transition duration-200 relative"
-            >
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center space-x-0.5">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star 
-                        key={i} 
-                        className="w-4 h-4 fill-amber-400 text-amber-500" 
-                      />
-                    ))}
-                  </div>
-                  <span className="text-[10px] font-mono font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-full">
-                    ${test.budget.toLocaleString()} Contract
-                  </span>
-                </div>
-
-                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed italic text-left">
-                  "{test.comment}"
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-slate-100 text-left space-y-1.5">
-                <div>
-                  <span className="text-[8px] uppercase font-mono text-slate-400 block tracking-wider">Project Deliverable</span>
-                  <span className="text-xs font-sans font-bold text-slate-800 truncate block">{test.service}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span className="text-[8px] uppercase font-mono text-slate-400 block tracking-wider">Client partner</span>
-                    <span className="text-[11px] font-semibold text-slate-700">{test.fullName}</span>
-                    <span className="text-[10px] text-slate-400 font-medium block mt-0.5">{test.company}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* SECTION 4: VERIFIED CUSTOMER REVIEWS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 pt-16">
         <div className="text-center space-y-2 mb-10">
@@ -519,19 +439,15 @@ export default function FeedbackView() {
             <p className="text-xs text-slate-400 font-mono">Syncing approved client registries...</p>
           </div>
         ) : feedbacks.length === 0 ? (
-          <div className="bg-slate-100 border border-slate-200 p-12 rounded-3xl text-center max-w-lg mx-auto space-y-3">
-            <MessageSquare className="w-8 h-8 text-slate-400 mx-auto" />
-            <h3 className="font-sans font-bold text-slate-800 text-sm">No Customer Reviews Logged Yet</h3>
-            <p className="text-slate-500 text-xs leading-relaxed font-medium">
-              Only administrator-approved verified customer feedback will appear in this real-time stream. Register your service or log in to submit reviews.
-            </p>
+          <div className="text-center py-12 text-slate-600 font-sans text-sm font-medium">
+            No verified customer feedback available yet.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {feedbacks.map((fb) => (
               <div 
                 key={fb.id}
-                className="bg-white border border-slate-200/80 rounded-2xl p-6 flex flex-col justify-between space-y-5 transition duration-200"
+                className="bg-white border border-slate-200/80 rounded-2xl p-6 flex flex-col justify-between space-y-5 transition duration-200 shadow-xs hover:border-sky-500/35 hover:shadow-lg hover:shadow-sky-500/5"
               >
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">

@@ -187,7 +187,7 @@ export default function HomeView({ setTab }: HomeViewProps) {
     },
     {
       q: 'Where is AI-Solutions located and how can we meet?',
-      a: 'Our primary design office is located at Sunderland Tech Park, UK. You can contact us through the online form or schedule an in-person meeting.'
+      a: 'Our primary design office is located at the Innovation Centre in Sunderland, UK. You can contact us through the online form or schedule an in-person meeting.'
     },
     {
       q: 'Do you offer custom staff training for the new systems?',

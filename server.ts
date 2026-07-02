@@ -412,7 +412,7 @@ async function startServer() {
     const smtpPort = process.env.SMTP_PORT;
     const smtpUser = process.env.SMTP_USER;
     const smtpPass = process.env.SMTP_PASS;
-    const smtpFrom = process.env.SMTP_FROM || 'support@ai-solutions.com';
+    const smtpFrom = process.env.SMTP_FROM || 'info@aisolutions.co.uk';
 
     let sentReal = false;
     let transportInfo = 'Simulation Mode';
@@ -679,7 +679,7 @@ ${replyMessage}
 
         <div style="border-top: 1px solid #1e293b; padding-top: 15px; color: #64748b; font-size: 11px;">
           <p style="margin: 0; font-weight: bold; color: #94a3b8;">AI-Solutions Quality Control Team</p>
-          <p style="margin: 2px 0 0 0;">Sunderland Tech Park, UK</p>
+          <p style="margin: 2px 0 0 0;">Innovation Centre, Sunderland, UK</p>
         </div>
       </div>
     `;
@@ -703,9 +703,9 @@ ${replyMessage}
       return;
     }
 
-    const codeClean = code.trim();
+    const codeClean = code.trim().toUpperCase();
     const registration = DbStore.getServiceRegistrations().find(
-      reg => reg.verificationCode.trim() === codeClean
+      reg => reg.verificationCode.trim().toUpperCase() === codeClean
     );
 
     if (!registration || registration.approvalStatus === 'Revoked' || registration.approvalStatus === 'Rejected') {
@@ -718,7 +718,7 @@ ${replyMessage}
       return;
     }
 
-    const existingFeedback = DbStore.getFeedbacks().find(fb => fb.verificationCode.trim() === codeClean);
+    const existingFeedback = DbStore.getFeedbacks().find(fb => fb.verificationCode.trim().toUpperCase() === codeClean);
 
     res.json({
       verified: true,
@@ -739,9 +739,9 @@ ${replyMessage}
       return;
     }
 
-    const codeClean = verificationCode.trim();
+    const codeClean = verificationCode.trim().toUpperCase();
     const registration = DbStore.getServiceRegistrations().find(
-      reg => reg.verificationCode.trim() === codeClean
+      reg => reg.verificationCode.trim().toUpperCase() === codeClean
     );
 
     if (!registration || registration.approvalStatus === 'Revoked' || registration.approvalStatus === 'Rejected') {
@@ -754,7 +754,7 @@ ${replyMessage}
       return;
     }
 
-    const existingFeedback = DbStore.getFeedbacks().find(fb => fb.verificationCode.trim() === codeClean);
+    const existingFeedback = DbStore.getFeedbacks().find(fb => fb.verificationCode.trim().toUpperCase() === codeClean);
 
     if (existingFeedback) {
       const updatedFeedback = DbStore.editFeedback(existingFeedback.id, {
@@ -1730,7 +1730,7 @@ CRITICAL DIRECTIVE: Do not repeat yourself or repeat messages from the previous 
       } else if (normMsg.includes('contact') || normMsg.includes('form') || normMsg.includes('booking') || normMsg.includes('inquiry')) {
         botReplyMsg = `Our Contact Us page contains a secure corporate strategic inquiry form. You can submit your requirements, full name, email, phone, and company, which instantly alerts our Sunderland operations desk for personalized follow-up!`;
       } else if (normMsg.includes('location') || normMsg.includes('address') || normMsg.includes('where') || normMsg.includes('office') || normMsg.includes('sunderland') || normMsg.includes('united kingdom') || normMsg.includes('uk')) {
-        botReplyMsg = `Our primary design office is located at Sunderland Tech Park, UK. You are welcome to visit our team or schedule an in-person consultation!`;
+        botReplyMsg = `Our primary design office is located at the Innovation Centre in Sunderland, UK. You are welcome to visit our team or schedule an in-person consultation!`;
       } else if (normMsg.includes('hiring') || normMsg.includes('jobs') || normMsg.includes('career') || normMsg.includes('work') || normMsg.includes('recruiting')) {
         botReplyMsg = `We are actively hiring consultants and software engineers to join our growing Sunderland office! Please contact us via our booking form and we will review your application.`;
       } else if (normMsg.includes('academic') || normMsg.includes('college') || normMsg.includes('university') || normMsg.includes('project') || normMsg.includes('cet333')) {

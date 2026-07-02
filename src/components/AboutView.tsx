@@ -121,7 +121,7 @@ export default function AboutView({ setTab }: AboutViewProps) {
             About <span className="bg-gradient-to-r from-sky-500 to-indigo-600 bg-clip-text text-transparent">AI-Solutions</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans mt-2">
-            AI-Solutions is a professional technology consulting and software development company based in Sunderland, United Kingdom. We specialize in designing and delivering user-friendly AI consulting, business automation dashboards, and reliable custom digital tools that help local and global partners streamline operations and achieve digital growth.
+            AI-Solutions is a fictitious start-up company based in Sunderland, United Kingdom, providing AI-powered software solutions that improve the digital employee experience, accelerate innovation, and support businesses through intelligent technology. We specialize in designing and delivering user-friendly AI consulting, business automation dashboards, and reliable custom digital tools that help local and global partners streamline operations and achieve digital growth.
           </p>
 
         </div>
