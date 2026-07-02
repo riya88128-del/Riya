@@ -1,0 +1,6 @@
+{
+  "name": "AI-Solutions",
+  "description": "AI-Solutions corporate SaaS website and admin portal featuring automated AI support chat, customer inquiry systems, and complete database management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
